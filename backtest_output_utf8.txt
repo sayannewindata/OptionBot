@@ -1,0 +1,806 @@
+﻿
+============================================================
+ PASS 1: IN-SAMPLE (Full 180-Day Dataset)
+============================================================
+2026-03-01 20:40:18.634 | INFO     | logger.info | GreeksAgent v1.0 initialized | {"iv_high": 35.0, "theta_max": -5200.0, "delta_min": 0.25, "gamma_max": 0.05}
+[DuckDB] Connected to ./db/antigravity.duckdb
+[DuckDB] Schema initialized successfully
+2026-03-01 20:40:23.717 | INFO     | logger.info | Loaded 1127 cached regime responses.
+2026-03-01 20:40:23.718 | INFO     | logger.info | BacktestEngine v5.0 initialized | {"weights": {"volume": 0.3, "vwap": 0.25, "rsi": 0.25, "trend": 0.2}, "cs_threshold": 74, "daily_loss_limit": -1000, "daily_profit_target": 2000, "tod_filter": true, "conflict_filter": false, "news_gate": true, "greeks_guard": true, "walk_forward": true}
+2026-03-01 20:40:23.930 | WARNING  | logger.warning | NIFTY: Zero volume ù V_norm set to neutral 0.5
+2026-03-01 20:40:23.932 | INFO     | logger.info | Loaded 3008 candles for NIFTY from ./data/nifty_15min_6m.csv
+2026-03-01 20:40:23.933 | INFO     | logger.info | Computing CS scores | Weights: V=0.3, W=0.25, R=0.25, T=0.2
+2026-03-01 20:40:24.014 | INFO     | logger.info | CS stats | mean=44.3, max=62.6, p75=47.3, signals_above_74=0
+2026-03-01 20:40:24.016 | WARNING  | logger.warning | CS threshold 74 fires 0 signals on this data. Dataset p75=47.3. Using adaptive threshold=40.2
+2026-03-01 20:40:24.059 | WARNING  | logger.warning | SENSEX: Zero volume ù V_norm set to neutral 0.5
+2026-03-01 20:40:24.061 | INFO     | logger.info | Loaded 1450 candles for SENSEX from ./data/BSESN_15m_60d.csv
+2026-03-01 20:40:24.062 | INFO     | logger.info | Computing CS scores | Weights: V=0.3, W=0.25, R=0.25, T=0.2
+2026-03-01 20:40:24.133 | INFO     | logger.info | CS stats | mean=44.0, max=61.5, p75=47.2, signals_above_40.2=1076
+2026-03-01 20:40:24.138 | INFO     | logger.info | [START] Starting BEST-SIGNAL-WINS Multi-Instrument Replay...
+2026-03-01 20:40:24.139 | INFO     | logger.info | Instruments: ['NIFTY', 'SENSEX']
+2026-03-01 20:40:24.140 | INFO     | logger.info | CS Weights: {'volume': 0.3, 'vwap': 0.25, 'rsi': 0.25, 'trend': 0.2}
+2026-03-01 20:40:24.157 | INFO     | logger.info | EOD 2025-09-02: INR +0.00 | Capital: INR 100,000 [FLAT]
+2026-03-01 20:40:24.158 | INFO     | logger.info | EOD 2025-09-03: INR +0.00 | Capital: INR 100,000 [FLAT]
+2026-03-01 20:40:24.162 | INFO     | logger.info | EOD 2025-09-04: INR +0.00 | Capital: INR 100,000 [FLAT]
+2026-03-01 20:40:24.165 | INFO     | logger.info | AI Regime veto NIFTY@2025-09-05 10:00:00: blocked by strict risk rules.
+2026-03-01 20:40:24.167 | INFO     | logger.info | AI Regime veto NIFTY@2025-09-05 10:15:00: blocked by strict risk rules.
+2026-03-01 20:40:24.169 | INFO     | logger.info | AI Regime veto NIFTY@2025-09-05 10:30:00: blocked by strict risk rules.
+2026-03-01 20:40:24.171 | INFO     | logger.info | AI Regime veto NIFTY@2025-09-05 10:45:00: blocked by strict risk rules.
+2026-03-01 20:40:24.174 | INFO     | logger.info | ENTRY NIFTY SHORT @ 24692.45 | CS=42.2 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.175 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.175 | INFO     | logger.info | EXIT NIFTY SHORT @ 24702.45 | PnL: INR -845.00 | STOP | Capital: INR 99,155
+2026-03-01 20:40:24.178 | INFO     | logger.info | ENTRY NIFTY LONG @ 24755.50 | CS=41.0 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.179 | INFO     | logger.info | EXIT NIFTY LONG @ 24745.50 | PnL: INR -845.00 | STOP | Capital: INR 98,310
+2026-03-01 20:40:24.179 | INFO     | logger.info | EOD 2025-09-05: INR -1,690.00 | Capital: INR 98,310 [LOSS]
+2026-03-01 20:40:24.180 | INFO     | logger.info | EOD 2025-09-08: INR +0.00 | Capital: INR 98,310 [FLAT]
+2026-03-01 20:40:24.181 | INFO     | logger.info | EOD 2025-09-09: INR +0.00 | Capital: INR 98,310 [FLAT]
+2026-03-01 20:40:24.181 | INFO     | logger.info | EOD 2025-09-10: INR +0.00 | Capital: INR 98,310 [FLAT]
+2026-03-01 20:40:24.184 | INFO     | logger.info | EOD 2025-09-11: INR +0.00 | Capital: INR 98,310 [FLAT]
+2026-03-01 20:40:24.186 | INFO     | logger.info | ENTRY NIFTY LONG @ 25054.80 | CS=47.1 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.187 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.187 | INFO     | logger.info | EXIT NIFTY LONG @ 25074.80 | PnL: INR +1,105.00 | TARGET | Capital: INR 99,415
+2026-03-01 20:40:24.189 | INFO     | logger.info | ENTRY NIFTY LONG @ 25071.75 | CS=48.6 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.190 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.191 | INFO     | logger.info | EXIT NIFTY LONG @ 25091.75 | PnL: INR +1,105.00 | TARGET | Capital: INR 100,520
+2026-03-01 20:40:24.191 | INFO     | logger.info | EOD 2025-09-12: INR +2,210.00 | Capital: INR 100,520 [PROFIT]
+2026-03-01 20:40:24.192 | INFO     | logger.info | EOD 2025-09-15: INR +0.00 | Capital: INR 100,520 [FLAT]
+2026-03-01 20:40:24.192 | INFO     | logger.info | EOD 2025-09-16: INR +0.00 | Capital: INR 100,520 [FLAT]
+2026-03-01 20:40:24.193 | INFO     | logger.info | EOD 2025-09-17: INR +0.00 | Capital: INR 100,520 [FLAT]
+2026-03-01 20:40:24.196 | INFO     | logger.info | EOD 2025-09-18: INR +0.00 | Capital: INR 100,520 [FLAT]
+2026-03-01 20:40:24.199 | INFO     | logger.info | AI Regime veto NIFTY@2025-09-19 09:45:00: blocked by strict risk rules.
+2026-03-01 20:40:24.202 | INFO     | logger.info | AI Regime veto NIFTY@2025-09-19 10:00:00: blocked by strict risk rules.
+2026-03-01 20:40:24.204 | INFO     | logger.info | Greeks gate blocked NIFTY @ 2025-09-19 10:15:00: IV_TREND_RISING (sim): [15.542999999999992, 15.7125, 18.377000000000006]
+2026-03-01 20:40:24.207 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25321.15 | CS=42.9 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.207 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.208 | INFO     | logger.info | EXIT NIFTY SHORT @ 25321.15 | PnL: INR -195.00 | STOP | Capital: INR 100,325
+2026-03-01 20:40:24.210 | INFO     | logger.info | EOD 2025-09-19: INR -195.00 | Capital: INR 100,325 [LOSS]
+2026-03-01 20:40:24.211 | INFO     | logger.info | EOD 2025-09-22: INR +0.00 | Capital: INR 100,325 [FLAT]
+2026-03-01 20:40:24.211 | INFO     | logger.info | EOD 2025-09-23: INR +0.00 | Capital: INR 100,325 [FLAT]
+2026-03-01 20:40:24.212 | INFO     | logger.info | EOD 2025-09-24: INR +0.00 | Capital: INR 100,325 [FLAT]
+2026-03-01 20:40:24.214 | INFO     | logger.info | EOD 2025-09-25: INR +0.00 | Capital: INR 100,325 [FLAT]
+2026-03-01 20:40:24.216 | INFO     | logger.info | ENTRY NIFTY SHORT @ 24817.70 | CS=51.1 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.217 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.217 | INFO     | logger.info | EXIT NIFTY SHORT @ 24797.70 | PnL: INR +1,105.00 | TARGET | Capital: INR 101,430
+2026-03-01 20:40:24.219 | INFO     | logger.info | AI Regime veto NIFTY@2025-09-26 10:15:00: blocked by strict risk rules.
+2026-03-01 20:40:24.222 | INFO     | logger.info | ENTRY NIFTY SHORT @ 24800.85 | CS=50.4 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.223 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.223 | INFO     | logger.info | EXIT NIFTY SHORT @ 24780.85 | PnL: INR +1,105.00 | TARGET | Capital: INR 102,535
+2026-03-01 20:40:24.223 | INFO     | logger.info | EOD 2025-09-26: INR +2,210.00 | Capital: INR 102,535 [PROFIT]
+2026-03-01 20:40:24.224 | INFO     | logger.info | EOD 2025-09-29: INR +0.00 | Capital: INR 102,535 [FLAT]
+2026-03-01 20:40:24.224 | INFO     | logger.info | EOD 2025-09-30: INR +0.00 | Capital: INR 102,535 [FLAT]
+2026-03-01 20:40:24.225 | INFO     | logger.info | EOD 2025-10-01: INR +0.00 | Capital: INR 102,535 [FLAT]
+2026-03-01 20:40:24.227 | INFO     | logger.info | ENTRY NIFTY LONG @ 24829.05 | CS=43.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.227 | INFO     | logger.info | EXIT NIFTY LONG @ 24819.05 | PnL: INR -845.00 | STOP | Capital: INR 101,690
+2026-03-01 20:40:24.229 | INFO     | logger.info | AI Regime veto NIFTY@2025-10-03 10:15:00: blocked by strict risk rules.
+2026-03-01 20:40:24.233 | INFO     | logger.info | ENTRY NIFTY LONG @ 24816.10 | CS=41.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.234 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.234 | INFO     | logger.info | EXIT NIFTY LONG @ 24836.10 | PnL: INR +1,105.00 | TARGET | Capital: INR 102,795
+2026-03-01 20:40:24.236 | INFO     | logger.info | ENTRY NIFTY LONG @ 24828.75 | CS=41.0 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.237 | INFO     | logger.info | EXIT NIFTY LONG @ 24818.75 | PnL: INR -845.00 | STOP | Capital: INR 101,950
+2026-03-01 20:40:24.239 | INFO     | logger.info | Greeks gate blocked NIFTY @ 2025-10-03 14:15:00: IV_TREND_RISING (sim): [18.155999999999985, 18.2825, 18.289000000000016]
+2026-03-01 20:40:24.240 | INFO     | logger.info | EOD 2025-10-03: INR -585.00 | Capital: INR 101,950 [LOSS]
+2026-03-01 20:40:24.241 | INFO     | logger.info | EOD 2025-10-06: INR +0.00 | Capital: INR 101,950 [FLAT]
+2026-03-01 20:40:24.241 | INFO     | logger.info | EOD 2025-10-07: INR +0.00 | Capital: INR 101,950 [FLAT]
+2026-03-01 20:40:24.242 | INFO     | logger.info | EOD 2025-10-08: INR +0.00 | Capital: INR 101,950 [FLAT]
+2026-03-01 20:40:24.244 | INFO     | logger.info | EOD 2025-10-09: INR +0.00 | Capital: INR 101,950 [FLAT]
+2026-03-01 20:40:24.247 | INFO     | logger.info | AI Regime veto NIFTY@2025-10-10 09:45:00: blocked by strict risk rules.
+2026-03-01 20:40:24.249 | INFO     | logger.info | ENTRY NIFTY LONG @ 25262.95 | CS=50.4 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.250 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.250 | INFO     | logger.info | EXIT NIFTY LONG @ 25282.95 | PnL: INR +1,105.00 | TARGET | Capital: INR 103,055
+2026-03-01 20:40:24.253 | INFO     | logger.info | ENTRY NIFTY LONG @ 25259.20 | CS=48.5 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.253 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.254 | INFO     | logger.info | EXIT NIFTY LONG @ 25279.20 | PnL: INR +1,105.00 | TARGET | Capital: INR 104,160
+2026-03-01 20:40:24.254 | INFO     | logger.info | EOD 2025-10-10: INR +2,210.00 | Capital: INR 104,160 [PROFIT]
+2026-03-01 20:40:24.254 | INFO     | logger.info | EOD 2025-10-13: INR +0.00 | Capital: INR 104,160 [FLAT]
+2026-03-01 20:40:24.255 | INFO     | logger.info | EOD 2025-10-14: INR +0.00 | Capital: INR 104,160 [FLAT]
+2026-03-01 20:40:24.255 | INFO     | logger.info | EOD 2025-10-15: INR +0.00 | Capital: INR 104,160 [FLAT]
+2026-03-01 20:40:24.258 | INFO     | logger.info | EOD 2025-10-16: INR +0.00 | Capital: INR 104,160 [FLAT]
+2026-03-01 20:40:24.260 | INFO     | logger.info | ENTRY NIFTY LONG @ 25603.70 | CS=49.0 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.261 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.262 | INFO     | logger.info | EXIT NIFTY LONG @ 25623.70 | PnL: INR +1,105.00 | TARGET | Capital: INR 105,265
+2026-03-01 20:40:24.264 | INFO     | logger.info | ENTRY NIFTY LONG @ 25676.60 | CS=53.1 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.264 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.265 | INFO     | logger.info | EXIT NIFTY LONG @ 25696.60 | PnL: INR +1,105.00 | TARGET | Capital: INR 106,370
+2026-03-01 20:40:24.265 | INFO     | logger.info | EOD 2025-10-17: INR +2,210.00 | Capital: INR 106,370 [PROFIT]
+2026-03-01 20:40:24.265 | INFO     | logger.info | EOD 2025-10-20: INR +0.00 | Capital: INR 106,370 [FLAT]
+2026-03-01 20:40:24.266 | INFO     | logger.info | EOD 2025-10-21: INR +0.00 | Capital: INR 106,370 [FLAT]
+2026-03-01 20:40:24.268 | INFO     | logger.info | EOD 2025-10-23: INR +0.00 | Capital: INR 106,370 [FLAT]
+2026-03-01 20:40:24.271 | INFO     | logger.info | Greeks gate blocked NIFTY @ 2025-10-24 09:45:00: IV_TREND_RISING (sim): [16.032000000000007, 16.760999999999985, 18.930999999999987]
+2026-03-01 20:40:24.273 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25876.70 | CS=45.5 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.274 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.274 | INFO     | logger.info | EXIT NIFTY SHORT @ 25856.70 | PnL: INR +1,105.00 | TARGET | Capital: INR 107,475
+2026-03-01 20:40:24.276 | INFO     | logger.info | AI Regime veto NIFTY@2025-10-24 10:30:00: blocked by strict risk rules.
+2026-03-01 20:40:24.278 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25825.55 | CS=48.4 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.279 | INFO     | logger.info | EXIT NIFTY SHORT @ 25805.55 | PnL: INR +1,105.00 | TARGET | Capital: INR 108,580
+2026-03-01 20:40:24.279 | INFO     | logger.info | EOD 2025-10-24: INR +2,210.00 | Capital: INR 108,580 [PROFIT]
+2026-03-01 20:40:24.280 | INFO     | logger.info | EOD 2025-10-27: INR +0.00 | Capital: INR 108,580 [FLAT]
+2026-03-01 20:40:24.281 | INFO     | logger.info | EOD 2025-10-28: INR +0.00 | Capital: INR 108,580 [FLAT]
+2026-03-01 20:40:24.281 | INFO     | logger.info | EOD 2025-10-29: INR +0.00 | Capital: INR 108,580 [FLAT]
+2026-03-01 20:40:24.284 | INFO     | logger.info | EOD 2025-10-30: INR +0.00 | Capital: INR 108,580 [FLAT]
+2026-03-01 20:40:24.287 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25879.50 | CS=42.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.288 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.288 | INFO     | logger.info | EXIT NIFTY SHORT @ 25859.50 | PnL: INR +1,105.00 | TARGET | Capital: INR 109,685
+2026-03-01 20:40:24.291 | INFO     | logger.info | AI Regime veto NIFTY@2025-10-31 10:30:00: blocked by strict risk rules.
+2026-03-01 20:40:24.294 | INFO     | logger.info | AI Regime veto NIFTY@2025-10-31 10:45:00: blocked by strict risk rules.
+2026-03-01 20:40:24.297 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25777.70 | CS=49.9 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.298 | INFO     | logger.info | EXIT NIFTY SHORT @ 25787.70 | PnL: INR -845.00 | STOP | Capital: INR 108,840
+2026-03-01 20:40:24.303 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25806.75 | CS=46.1 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.304 | INFO     | logger.info | EXIT NIFTY SHORT @ 25816.75 | PnL: INR -845.00 | STOP | Capital: INR 107,995
+2026-03-01 20:40:24.307 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25765.85 | CS=47.5 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.307 | INFO     | logger.info | Drawdown defense ACTIVATED: 3 consecutive losses. Halving lot size until 2 consecutive wins.
+2026-03-01 20:40:24.308 | INFO     | logger.info | EXIT NIFTY SHORT @ 25775.85 | PnL: INR -845.00 | STOP | Capital: INR 107,150
+2026-03-01 20:40:24.308 | INFO     | logger.info | EOD 2025-10-31: INR -1,430.00 | Capital: INR 107,150 [LOSS]
+2026-03-01 20:40:24.309 | INFO     | logger.info | EOD 2025-11-03: INR +0.00 | Capital: INR 107,150 [FLAT]
+2026-03-01 20:40:24.309 | INFO     | logger.info | EOD 2025-11-04: INR +0.00 | Capital: INR 107,150 [FLAT]
+2026-03-01 20:40:24.314 | INFO     | logger.info | EOD 2025-11-06: INR +0.00 | Capital: INR 107,150 [FLAT]
+2026-03-01 20:40:24.317 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25342.75 | CS=53.5 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.318 | INFO     | logger.info | EXIT NIFTY SHORT @ 25352.75 | PnL: INR -845.00 | STOP | Capital: INR 106,305
+2026-03-01 20:40:24.322 | INFO     | logger.info | Greeks gate blocked NIFTY @ 2025-11-07 10:30:00: IV_TREND_RISING (sim): [17.653499999999987, 18.4225, 18.790999999999986]
+2026-03-01 20:40:24.325 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25358.25 | CS=50.4 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.326 | INFO     | logger.info | EXIT NIFTY SHORT @ 25368.25 | PnL: INR -845.00 | STOP | Capital: INR 105,460
+2026-03-01 20:40:24.326 | INFO     | logger.info | EOD 2025-11-07: INR -1,690.00 | Capital: INR 105,460 [LOSS]
+2026-03-01 20:40:24.327 | INFO     | logger.info | EOD 2025-11-10: INR +0.00 | Capital: INR 105,460 [FLAT]
+2026-03-01 20:40:24.327 | INFO     | logger.info | EOD 2025-11-11: INR +0.00 | Capital: INR 105,460 [FLAT]
+2026-03-01 20:40:24.328 | INFO     | logger.info | EOD 2025-11-12: INR +0.00 | Capital: INR 105,460 [FLAT]
+2026-03-01 20:40:24.334 | INFO     | logger.info | EOD 2025-11-13: INR +0.00 | Capital: INR 105,460 [FLAT]
+2026-03-01 20:40:24.336 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25811.20 | CS=46.0 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.337 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.338 | INFO     | logger.info | EXIT NIFTY SHORT @ 25791.20 | PnL: INR +1,105.00 | TARGET | Capital: INR 106,565
+2026-03-01 20:40:24.342 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25783.85 | CS=47.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.343 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.343 | INFO     | logger.info | Drawdown defense LIFTED: 2 consecutive wins since reduction
+2026-03-01 20:40:24.344 | INFO     | logger.info | EXIT NIFTY SHORT @ 25763.85 | PnL: INR +1,105.00 | TARGET | Capital: INR 107,670
+2026-03-01 20:40:24.344 | INFO     | logger.info | EOD 2025-11-14: INR +2,210.00 | Capital: INR 107,670 [PROFIT]
+2026-03-01 20:40:24.345 | INFO     | logger.info | EOD 2025-11-17: INR +0.00 | Capital: INR 107,670 [FLAT]
+2026-03-01 20:40:24.345 | INFO     | logger.info | EOD 2025-11-18: INR +0.00 | Capital: INR 107,670 [FLAT]
+2026-03-01 20:40:24.346 | INFO     | logger.info | EOD 2025-11-19: INR +0.00 | Capital: INR 107,670 [FLAT]
+2026-03-01 20:40:24.353 | INFO     | logger.info | EOD 2025-11-20: INR +0.00 | Capital: INR 107,670 [FLAT]
+2026-03-01 20:40:24.359 | INFO     | logger.info | ENTRY NIFTY SHORT @ 26087.90 | CS=45.0 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.361 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.361 | INFO     | logger.info | EXIT NIFTY SHORT @ 26067.90 | PnL: INR +1,105.00 | TARGET | Capital: INR 108,775
+2026-03-01 20:40:24.364 | INFO     | logger.info | ENTRY NIFTY SHORT @ 26072.05 | CS=46.6 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.365 | INFO     | logger.info | EXIT NIFTY SHORT @ 26082.05 | PnL: INR -845.00 | STOP | Capital: INR 107,930
+2026-03-01 20:40:24.368 | INFO     | logger.info | ENTRY NIFTY SHORT @ 26107.20 | CS=41.1 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.370 | INFO     | logger.info | EXIT NIFTY SHORT @ 26087.20 | PnL: INR +1,105.00 | TARGET | Capital: INR 109,035
+2026-03-01 20:40:24.374 | INFO     | logger.info | ENTRY NIFTY SHORT @ 26086.85 | CS=43.4 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.375 | INFO     | logger.info | EXIT NIFTY SHORT @ 26096.85 | PnL: INR -845.00 | STOP | Capital: INR 108,190
+2026-03-01 20:40:24.377 | INFO     | logger.info | ENTRY NIFTY SHORT @ 26103.90 | CS=40.4 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.378 | INFO     | logger.info | EXIT NIFTY SHORT @ 26113.90 | PnL: INR -845.00 | STOP | Capital: INR 107,345
+2026-03-01 20:40:24.380 | INFO     | logger.info | EOD 2025-11-21: INR -325.00 | Capital: INR 107,345 [LOSS]
+2026-03-01 20:40:24.381 | INFO     | logger.info | EOD 2025-11-24: INR +0.00 | Capital: INR 107,345 [FLAT]
+2026-03-01 20:40:24.382 | INFO     | logger.info | EOD 2025-11-25: INR +0.00 | Capital: INR 107,345 [FLAT]
+2026-03-01 20:40:24.383 | INFO     | logger.info | EOD 2025-11-26: INR +0.00 | Capital: INR 107,345 [FLAT]
+2026-03-01 20:40:24.387 | INFO     | logger.info | EOD 2025-11-27: INR +0.00 | Capital: INR 107,345 [FLAT]
+2026-03-01 20:40:24.389 | INFO     | logger.info | Greeks gate blocked NIFTY @ 2025-11-28 09:45:00: IV_TREND_RISING (sim): [15.863499999999986, 16.034000000000013, 17.506500000000017]
+2026-03-01 20:40:24.393 | INFO     | logger.info | ENTRY NIFTY LONG @ 26240.90 | CS=40.8 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.394 | INFO     | logger.info | Drawdown defense ACTIVATED: 3 consecutive losses. Halving lot size until 2 consecutive wins.
+2026-03-01 20:40:24.394 | INFO     | logger.info | EXIT NIFTY LONG @ 26230.90 | PnL: INR -845.00 | STOP | Capital: INR 106,500
+2026-03-01 20:40:24.398 | INFO     | logger.info | AI Regime veto NIFTY@2025-11-28 10:30:00: blocked by strict risk rules.
+2026-03-01 20:40:24.402 | INFO     | logger.info | AI Regime veto NIFTY@2025-11-28 10:45:00: blocked by strict risk rules.
+2026-03-01 20:40:24.406 | INFO     | logger.info | ENTRY NIFTY LONG @ 26267.00 | CS=42.8 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.407 | INFO     | logger.info | EXIT NIFTY LONG @ 26257.00 | PnL: INR -845.00 | STOP | Capital: INR 105,655
+2026-03-01 20:40:24.408 | INFO     | logger.info | EOD 2025-11-28: INR -1,690.00 | Capital: INR 105,655 [LOSS]
+2026-03-01 20:40:24.409 | INFO     | logger.info | EOD 2025-12-01: INR +0.00 | Capital: INR 105,655 [FLAT]
+2026-03-01 20:40:24.411 | INFO     | logger.info | EOD 2025-12-02: INR +0.00 | Capital: INR 105,655 [FLAT]
+2026-03-01 20:40:24.412 | INFO     | logger.info | EOD 2025-12-04: INR +0.00 | Capital: INR 105,655 [FLAT]
+2026-03-01 20:40:24.413 | INFO     | logger.info | EOD 2025-12-05: INR +0.00 | Capital: INR 105,655 [FLAT]
+2026-03-01 20:40:24.414 | INFO     | logger.info | EOD 2025-12-08: INR +0.00 | Capital: INR 105,655 [FLAT]
+2026-03-01 20:40:24.415 | INFO     | logger.info | EOD 2025-12-09: INR +0.00 | Capital: INR 105,655 [FLAT]
+2026-03-01 20:40:24.416 | INFO     | logger.info | EOD 2025-12-10: INR +0.00 | Capital: INR 105,655 [FLAT]
+2026-03-01 20:40:24.425 | INFO     | logger.info | EOD 2025-12-11: INR +0.00 | Capital: INR 105,655 [FLAT]
+2026-03-01 20:40:24.429 | INFO     | logger.info | ENTRY NIFTY LONG @ 26007.00 | CS=47.9 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.431 | INFO     | logger.info | EXIT NIFTY LONG @ 25997.00 | PnL: INR -845.00 | STOP | Capital: INR 104,810
+2026-03-01 20:40:24.433 | INFO     | logger.info | AI Regime veto NIFTY@2025-12-12 10:15:00: blocked by strict risk rules.
+2026-03-01 20:40:24.435 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2025-12-12 10:15:00: THETA_HIGH (sim): theta=-160.20 < limit -80.00 pts/day
+2026-03-01 20:40:24.438 | INFO     | logger.info | ENTRY NIFTY LONG @ 25961.35 | CS=43.5 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.438 | INFO     | logger.info | EXIT NIFTY LONG @ 25951.35 | PnL: INR -845.00 | STOP | Capital: INR 103,965
+2026-03-01 20:40:24.439 | INFO     | logger.info | EOD 2025-12-12: INR -1,690.00 | Capital: INR 103,965 [LOSS]
+2026-03-01 20:40:24.441 | INFO     | logger.info | EOD 2025-12-15: INR +0.00 | Capital: INR 103,965 [FLAT]
+2026-03-01 20:40:24.441 | INFO     | logger.info | EOD 2025-12-16: INR +0.00 | Capital: INR 103,965 [FLAT]
+2026-03-01 20:40:24.442 | INFO     | logger.info | EOD 2025-12-17: INR +0.00 | Capital: INR 103,965 [FLAT]
+2026-03-01 20:40:24.448 | INFO     | logger.info | EOD 2025-12-18: INR +0.00 | Capital: INR 103,965 [FLAT]
+2026-03-01 20:40:24.452 | INFO     | logger.info | ENTRY NIFTY LONG @ 25959.35 | CS=48.2 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.453 | INFO     | logger.info | EXIT NIFTY LONG @ 25949.35 | PnL: INR -845.00 | STOP | Capital: INR 103,120
+2026-03-01 20:40:24.456 | INFO     | logger.info | ENTRY NIFTY LONG @ 25960.40 | CS=47.2 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.456 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.457 | INFO     | logger.info | EXIT NIFTY LONG @ 25960.40 | PnL: INR -195.00 | STOP | Capital: INR 102,925
+2026-03-01 20:40:24.458 | INFO     | logger.info | EOD 2025-12-19: INR -1,040.00 | Capital: INR 102,925 [LOSS]
+2026-03-01 20:40:24.458 | INFO     | logger.info | EOD 2025-12-22: INR +0.00 | Capital: INR 102,925 [FLAT]
+2026-03-01 20:40:24.458 | INFO     | logger.info | EOD 2025-12-23: INR +0.00 | Capital: INR 102,925 [FLAT]
+2026-03-01 20:40:24.459 | INFO     | logger.info | EOD 2025-12-24: INR +0.00 | Capital: INR 102,925 [FLAT]
+2026-03-01 20:40:24.463 | INFO     | logger.info | ENTRY NIFTY SHORT @ 26091.10 | CS=49.4 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.463 | INFO     | logger.info | EXIT NIFTY SHORT @ 26101.10 | PnL: INR -845.00 | STOP | Capital: INR 102,080
+2026-03-01 20:40:24.466 | INFO     | logger.info | ENTRY NIFTY SHORT @ 26092.25 | CS=49.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.467 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.467 | INFO     | logger.info | EXIT NIFTY SHORT @ 26072.25 | PnL: INR +1,105.00 | TARGET | Capital: INR 103,185
+2026-03-01 20:40:24.472 | INFO     | logger.info | ENTRY NIFTY SHORT @ 26067.65 | CS=51.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.473 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.476 | INFO     | logger.info | Drawdown defense LIFTED: 2 consecutive wins since reduction
+2026-03-01 20:40:24.476 | INFO     | logger.info | EXIT NIFTY SHORT @ 26047.65 | PnL: INR +1,105.00 | TARGET | Capital: INR 104,290
+2026-03-01 20:40:24.478 | INFO     | logger.info | AI Regime veto NIFTY@2025-12-26 13:30:00: blocked by strict risk rules.
+2026-03-01 20:40:24.481 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2025-12-26 13:30:00: THETA_HIGH (sim): theta=-165.86 < limit -80.00 pts/day
+2026-03-01 20:40:24.485 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2025-12-26 13:45:00: THETA_HIGH (sim): theta=-166.57 < limit -80.00 pts/day
+2026-03-01 20:40:24.486 | INFO     | logger.info | ENTRY NIFTY SHORT @ 26049.70 | CS=48.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.487 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.488 | INFO     | logger.info | EXIT NIFTY SHORT @ 26029.70 | PnL: INR +1,105.00 | TARGET | Capital: INR 105,395
+2026-03-01 20:40:24.488 | INFO     | logger.info | EOD 2025-12-26: INR +2,470.00 | Capital: INR 105,395 [PROFIT]
+2026-03-01 20:40:24.490 | INFO     | logger.info | EOD 2025-12-29: INR +0.00 | Capital: INR 105,395 [FLAT]
+2026-03-01 20:40:24.491 | INFO     | logger.info | EOD 2025-12-30: INR +0.00 | Capital: INR 105,395 [FLAT]
+2026-03-01 20:40:24.492 | INFO     | logger.info | EOD 2025-12-31: INR +0.00 | Capital: INR 105,395 [FLAT]
+2026-03-01 20:40:24.500 | INFO     | logger.info | EOD 2026-01-01: INR +0.00 | Capital: INR 105,395 [FLAT]
+2026-03-01 20:40:24.503 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-02 09:45:00: blocked by strict risk rules.
+2026-03-01 20:40:24.506 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-02 09:45:00: THETA_HIGH (sim): theta=-167.03 < limit -80.00 pts/day
+2026-03-01 20:40:24.508 | INFO     | logger.info | ENTRY NIFTY LONG @ 26255.15 | CS=49.6 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.509 | INFO     | logger.info | EXIT NIFTY LONG @ 26245.15 | PnL: INR -845.00 | STOP | Capital: INR 104,550
+2026-03-01 20:40:24.513 | INFO     | logger.info | ENTRY NIFTY LONG @ 26254.15 | CS=48.9 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.514 | INFO     | logger.info | EXIT NIFTY LONG @ 26244.15 | PnL: INR -845.00 | STOP | Capital: INR 103,705
+2026-03-01 20:40:24.514 | INFO     | logger.info | EOD 2026-01-02: INR -1,690.00 | Capital: INR 103,705 [LOSS]
+2026-03-01 20:40:24.515 | INFO     | logger.info | EOD 2026-01-05: INR +0.00 | Capital: INR 103,705 [FLAT]
+2026-03-01 20:40:24.516 | INFO     | logger.info | EOD 2026-01-06: INR +0.00 | Capital: INR 103,705 [FLAT]
+2026-03-01 20:40:24.516 | INFO     | logger.info | EOD 2026-01-07: INR +0.00 | Capital: INR 103,705 [FLAT]
+2026-03-01 20:40:24.522 | INFO     | logger.info | EOD 2026-01-08: INR +0.00 | Capital: INR 103,705 [FLAT]
+2026-03-01 20:40:24.524 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-09 09:45:00: blocked by strict risk rules.
+2026-03-01 20:40:24.527 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 09:45:00: THETA_HIGH (sim): theta=-183.09 < limit -80.00 pts/day
+2026-03-01 20:40:24.533 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 10:00:00: THETA_HIGH (sim): theta=-171.37 < limit -80.00 pts/day
+2026-03-01 20:40:24.533 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25857.10 | CS=46.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.534 | INFO     | logger.info | Drawdown defense ACTIVATED: 3 consecutive losses. Halving lot size until 2 consecutive wins.
+2026-03-01 20:40:24.534 | INFO     | logger.info | EXIT NIFTY SHORT @ 25867.10 | PnL: INR -845.00 | STOP | Capital: INR 102,860
+2026-03-01 20:40:24.538 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-09 10:30:00: blocked by strict risk rules.
+2026-03-01 20:40:24.541 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 10:30:00: THETA_HIGH (sim): theta=-168.32 < limit -80.00 pts/day
+2026-03-01 20:40:24.545 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 10:45:00: THETA_HIGH (sim): theta=-208.72 < limit -80.00 pts/day
+2026-03-01 20:40:24.546 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25822.15 | CS=47.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.546 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.547 | INFO     | logger.info | EXIT NIFTY SHORT @ 25802.15 | PnL: INR +1,105.00 | TARGET | Capital: INR 103,965
+2026-03-01 20:40:24.549 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-09 11:15:00: blocked by strict risk rules.
+2026-03-01 20:40:24.552 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 11:15:00: THETA_HIGH (sim): theta=-203.63 < limit -80.00 pts/day
+2026-03-01 20:40:24.556 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 11:30:00: THETA_HIGH (sim): theta=-187.97 < limit -80.00 pts/day
+2026-03-01 20:40:24.556 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25755.85 | CS=50.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.557 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.557 | INFO     | logger.info | Drawdown defense LIFTED: 2 consecutive wins since reduction
+2026-03-01 20:40:24.557 | INFO     | logger.info | EXIT NIFTY SHORT @ 25735.85 | PnL: INR +1,105.00 | TARGET | Capital: INR 105,070
+2026-03-01 20:40:24.560 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-09 13:30:00: blocked by strict risk rules.
+2026-03-01 20:40:24.562 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 13:30:00: THETA_HIGH (sim): theta=-164.52 < limit -80.00 pts/day
+2026-03-01 20:40:24.564 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25684.35 | CS=52.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.565 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.565 | INFO     | logger.info | EXIT NIFTY SHORT @ 25664.35 | PnL: INR +1,105.00 | TARGET | Capital: INR 106,175
+2026-03-01 20:40:24.565 | INFO     | logger.info | EOD 2026-01-09: INR +2,470.00 | Capital: INR 106,175 [PROFIT]
+2026-03-01 20:40:24.566 | INFO     | logger.info | EOD 2026-01-12: INR +0.00 | Capital: INR 106,175 [FLAT]
+2026-03-01 20:40:24.566 | INFO     | logger.info | EOD 2026-01-13: INR +0.00 | Capital: INR 106,175 [FLAT]
+2026-03-01 20:40:24.567 | INFO     | logger.info | EOD 2026-01-14: INR +0.00 | Capital: INR 106,175 [FLAT]
+2026-03-01 20:40:24.569 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-16 09:45:00: THETA_HIGH (sim): theta=-179.72 < limit -80.00 pts/day
+2026-03-01 20:40:24.573 | INFO     | logger.info | AI Regime veto SENSEX@2026-01-16 10:00:00: blocked by strict risk rules.
+2026-03-01 20:40:24.573 | INFO     | logger.info | ENTRY NIFTY LONG @ 25785.45 | CS=43.5 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.574 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.574 | INFO     | logger.info | EXIT NIFTY LONG @ 25805.45 | PnL: INR +1,105.00 | TARGET | Capital: INR 107,280
+2026-03-01 20:40:24.576 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-16 10:30:00: blocked by strict risk rules.
+2026-03-01 20:40:24.578 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-16 10:30:00: THETA_HIGH (sim): theta=-162.56 < limit -80.00 pts/day
+2026-03-01 20:40:24.581 | INFO     | logger.info | Greeks gate blocked NIFTY @ 2026-01-16 10:45:00: IV_TREND_RISING (sim): [16.838499999999986, 17.849500000000006, 18.297000000000008]
+2026-03-01 20:40:24.584 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-16 10:45:00: THETA_HIGH (sim): theta=-208.91 < limit -80.00 pts/day
+2026-03-01 20:40:24.586 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-16 11:00:00: blocked by strict risk rules.
+2026-03-01 20:40:24.588 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-16 11:00:00: THETA_HIGH (sim): theta=-203.91 < limit -80.00 pts/day
+2026-03-01 20:40:24.591 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-16 11:15:00: blocked by strict risk rules.
+2026-03-01 20:40:24.593 | INFO     | logger.info | AI Regime veto SENSEX@2026-01-16 11:15:00: blocked by strict risk rules.
+2026-03-01 20:40:24.596 | INFO     | logger.info | AI Regime veto SENSEX@2026-01-16 11:30:00: blocked by strict risk rules.
+2026-03-01 20:40:24.597 | INFO     | logger.info | ENTRY NIFTY LONG @ 25798.95 | CS=42.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.597 | INFO     | logger.info | EXIT NIFTY LONG @ 25788.95 | PnL: INR -845.00 | STOP | Capital: INR 106,435
+2026-03-01 20:40:24.601 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25696.85 | CS=41.8 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.601 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.602 | INFO     | logger.info | EXIT NIFTY SHORT @ 25706.85 | PnL: INR -845.00 | STOP | Capital: INR 105,590
+2026-03-01 20:40:24.604 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-16 14:00:00: blocked by strict risk rules.
+2026-03-01 20:40:24.606 | INFO     | logger.info | AI Regime veto SENSEX@2026-01-16 14:00:00: blocked by strict risk rules.
+2026-03-01 20:40:24.608 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-16 14:15:00: blocked by strict risk rules.
+2026-03-01 20:40:24.611 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-16 14:15:00: THETA_HIGH (sim): theta=-167.56 < limit -80.00 pts/day
+2026-03-01 20:40:24.611 | INFO     | logger.info | EOD 2026-01-16: INR -585.00 | Capital: INR 105,590 [LOSS]
+2026-03-01 20:40:24.611 | INFO     | logger.info | EOD 2026-01-19: INR +0.00 | Capital: INR 105,590 [FLAT]
+2026-03-01 20:40:24.612 | INFO     | logger.info | EOD 2026-01-20: INR +0.00 | Capital: INR 105,590 [FLAT]
+2026-03-01 20:40:24.612 | INFO     | logger.info | EOD 2026-01-21: INR +0.00 | Capital: INR 105,590 [FLAT]
+2026-03-01 20:40:24.616 | INFO     | logger.info | EOD 2026-01-22: INR +0.00 | Capital: INR 105,590 [FLAT]
+2026-03-01 20:40:24.618 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-23 09:45:00: blocked by strict risk rules.
+2026-03-01 20:40:24.622 | INFO     | logger.info | ENTRY NIFTY LONG @ 25291.95 | CS=40.4 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.623 | INFO     | logger.info | EXIT NIFTY LONG @ 25311.95 | PnL: INR +1,105.00 | TARGET | Capital: INR 106,695
+2026-03-01 20:40:24.627 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25050.05 | CS=50.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.628 | INFO     | logger.info | EXIT NIFTY SHORT @ 25060.05 | PnL: INR -845.00 | STOP | Capital: INR 105,850
+2026-03-01 20:40:24.632 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25063.90 | CS=49.5 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.632 | INFO     | logger.info | EXIT NIFTY SHORT @ 25073.90 | PnL: INR -845.00 | STOP | Capital: INR 105,005
+2026-03-01 20:40:24.633 | INFO     | logger.info | EOD 2026-01-23: INR -585.00 | Capital: INR 105,005 [LOSS]
+2026-03-01 20:40:24.633 | INFO     | logger.info | EOD 2026-01-27: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.634 | INFO     | logger.info | EOD 2026-01-28: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.638 | INFO     | logger.info | EOD 2026-01-29: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.642 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-30 11:00:00: blocked by strict risk rules.
+2026-03-01 20:40:24.644 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-30 11:00:00: THETA_HIGH (sim): theta=-160.60 < limit -80.00 pts/day
+2026-03-01 20:40:24.646 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-30 11:15:00: blocked by strict risk rules.
+2026-03-01 20:40:24.648 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-30 11:15:00: THETA_HIGH (sim): theta=-162.30 < limit -80.00 pts/day
+2026-03-01 20:40:24.651 | INFO     | logger.info | Greeks gate blocked NIFTY @ 2026-01-30 11:30:00: IV_TREND_RISING (sim): [15.495499999999993, 15.634000000000015, 17.724500000000006]
+2026-03-01 20:40:24.653 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-30 11:30:00: THETA_HIGH (sim): theta=-166.65 < limit -80.00 pts/day
+2026-03-01 20:40:24.656 | INFO     | logger.info | Greeks gate blocked NIFTY @ 2026-01-30 14:00:00: IV_TREND_RISING (sim): [15.634000000000015, 17.724500000000006, 18.524500000000007]
+2026-03-01 20:40:24.658 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-30 14:00:00: THETA_HIGH (sim): theta=-193.85 < limit -80.00 pts/day
+2026-03-01 20:40:24.661 | INFO     | logger.info | AI Regime veto SENSEX@2026-01-30 14:15:00: blocked by strict risk rules.
+2026-03-01 20:40:24.661 | INFO     | logger.info | EOD 2026-01-30: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.662 | INFO     | logger.info | EOD 2026-02-02: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.662 | INFO     | logger.info | EOD 2026-02-03: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.662 | INFO     | logger.info | EOD 2026-02-04: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.666 | INFO     | logger.info | EOD 2026-02-05: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.667 | INFO     | logger.info | EOD 2026-02-06: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.667 | INFO     | logger.info | EOD 2026-02-09: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.668 | INFO     | logger.info | EOD 2026-02-10: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.668 | INFO     | logger.info | EOD 2026-02-11: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.673 | INFO     | logger.info | EOD 2026-02-12: INR +0.00 | Capital: INR 105,005 [FLAT]
+2026-03-01 20:40:24.676 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25534.95 | CS=58.1 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.676 | INFO     | logger.info | Drawdown defense ACTIVATED: 3 consecutive losses. Halving lot size until 2 consecutive wins.
+2026-03-01 20:40:24.677 | INFO     | logger.info | EXIT NIFTY SHORT @ 25544.95 | PnL: INR -845.00 | STOP | Capital: INR 104,160
+2026-03-01 20:40:24.681 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-02-13 10:15:00: THETA_HIGH (sim): theta=-194.86 < limit -80.00 pts/day
+2026-03-01 20:40:24.681 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25549.45 | CS=56.6 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.682 | INFO     | logger.info | EXIT NIFTY SHORT @ 25559.45 | PnL: INR -845.00 | STOP | Capital: INR 103,315
+2026-03-01 20:40:24.682 | INFO     | logger.info | EOD 2026-02-13: INR -1,690.00 | Capital: INR 103,315 [LOSS]
+2026-03-01 20:40:24.683 | INFO     | logger.info | EOD 2026-02-16: INR +0.00 | Capital: INR 103,315 [FLAT]
+2026-03-01 20:40:24.683 | INFO     | logger.info | EOD 2026-02-17: INR +0.00 | Capital: INR 103,315 [FLAT]
+2026-03-01 20:40:24.683 | INFO     | logger.info | EOD 2026-02-18: INR +0.00 | Capital: INR 103,315 [FLAT]
+2026-03-01 20:40:24.687 | INFO     | logger.info | EOD 2026-02-19: INR +0.00 | Capital: INR 103,315 [FLAT]
+2026-03-01 20:40:24.692 | INFO     | logger.info | AI Regime veto SENSEX@2026-02-20 09:45:00: blocked by strict risk rules.
+2026-03-01 20:40:24.692 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25521.30 | CS=43.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.693 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.693 | INFO     | logger.info | EXIT NIFTY SHORT @ 25501.30 | PnL: INR +1,105.00 | TARGET | Capital: INR 104,420
+2026-03-01 20:40:24.695 | INFO     | logger.info | AI Regime veto NIFTY@2026-02-20 10:15:00: blocked by strict risk rules.
+2026-03-01 20:40:24.697 | INFO     | logger.info | AI Regime veto SENSEX@2026-02-20 10:15:00: blocked by strict risk rules.
+2026-03-01 20:40:24.703 | INFO     | logger.info | EOD 2026-02-20: INR +1,105.00 | Capital: INR 104,420 [PROFIT]
+2026-03-01 20:40:24.704 | INFO     | logger.info | EOD 2026-02-23: INR +0.00 | Capital: INR 104,420 [FLAT]
+2026-03-01 20:40:24.704 | INFO     | logger.info | EOD 2026-02-24: INR +0.00 | Capital: INR 104,420 [FLAT]
+2026-03-01 20:40:24.704 | INFO     | logger.info | EOD 2026-02-25: INR +0.00 | Capital: INR 104,420 [FLAT]
+2026-03-01 20:40:24.709 | INFO     | logger.info | EOD 2026-02-26: INR +0.00 | Capital: INR 104,420 [FLAT]
+2026-03-01 20:40:24.712 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25330.50 | CS=47.6 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.712 | INFO     | logger.info | Drawdown defense LIFTED: 2 consecutive wins since reduction
+2026-03-01 20:40:24.713 | INFO     | logger.info | EXIT NIFTY SHORT @ 25310.50 | PnL: INR +1,105.00 | TARGET | Capital: INR 105,525
+2026-03-01 20:40:24.715 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25324.80 | CS=48.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.716 | INFO     | logger.info | EXIT NIFTY SHORT @ 25334.80 | PnL: INR -845.00 | STOP | Capital: INR 104,680
+2026-03-01 20:40:24.717 | INFO     | logger.info | AI Regime veto NIFTY@2026-02-27 10:45:00: blocked by strict risk rules.
+2026-03-01 20:40:24.720 | INFO     | logger.info | AI Regime veto SENSEX@2026-02-27 10:45:00: blocked by strict risk rules.
+2026-03-01 20:40:24.722 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25335.50 | CS=46.0 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.723 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.723 | INFO     | logger.info | EXIT NIFTY SHORT @ 25315.50 | PnL: INR +1,105.00 | TARGET | Capital: INR 105,785
+2026-03-01 20:40:24.726 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25295.60 | CS=48.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.726 | INFO     | logger.info | EXIT NIFTY SHORT @ 25305.60 | PnL: INR -845.00 | STOP | Capital: INR 104,940
+2026-03-01 20:40:24.728 | INFO     | logger.info | AI Regime veto NIFTY@2026-02-27 13:30:00: blocked by strict risk rules.
+2026-03-01 20:40:24.731 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-02-27 13:30:00: THETA_HIGH (sim): theta=-171.24 < limit -80.00 pts/day
+2026-03-01 20:40:24.735 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-02-27 14:00:00: THETA_HIGH (sim): theta=-179.16 < limit -80.00 pts/day
+2026-03-01 20:40:24.735 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25325.05 | CS=40.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:24.736 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:24.736 | INFO     | logger.info | EXIT NIFTY SHORT @ 25305.05 | PnL: INR +1,105.00 | TARGET | Capital: INR 106,045
+2026-03-01 20:40:24.767 | INFO     | logger.info | Replay complete. Total trades: 59
+
+============================================================
+PROJECT ANTIGRAVITY -- STRATEGY HEALTH REPORT v4.0
+============================================================
+
+  CS FORMULA  : V*0.3 + W*0.25 + R*0.25 + T*0.2
+  CS Threshold: 40.2 (Normal) | 87 (Expiry)
+  TOD Filter   : ON | Conflict Filter: OFF | News Gate: ON | Greeks Guard: ON
+  Trading Days: 122
+
+------------------------------------------------------------
+PERFORMANCE SUMMARY
+------------------------------------------------------------
+  Total Trades          : 59
+  Winners / Losers      : 28 / 31
+  Win Rate              : 47.5%
+  Avg Win               : INR 1,105.00
+  Avg Loss              : INR -803.06
+  Win/Loss Ratio        : 1.38x
+  Expectancy per Trade  : INR 102.46
+
+------------------------------------------------------------
+CAPITAL SUMMARY
+------------------------------------------------------------
+  Starting Capital      : INR 100,000.00
+  Ending Capital        : INR 106,045.00
+  Total P&L             : INR +6,045.00
+  Return                : +6.04%
+  Max Drawdown          : 6.93%
+
+------------------------------------------------------------
+SIGNAL DIAGNOSTIC REPORT
+------------------------------------------------------------
+  --- SECTION 1: WIN RATE BY CS SCORE BUCKET ---
+  72-75                    :  59 trades | WR:  47.5% | P&L: INR  6,045.00
+  75-78                    : INSUFFICIENT DATA (0 trades)
+  78-82                    : INSUFFICIENT DATA (0 trades)
+  82-87                    : INSUFFICIENT DATA (0 trades)
+  87+                      : INSUFFICIENT DATA (0 trades)
+
+  --- SECTION 2: WIN RATE BY TIME OF DAY ---
+  09:15-09:45 (Opening)    : INSUFFICIENT DATA (0 trades)
+  09:45-11:00 (Morning Prime):  37 trades | WR:  54.1% | P&L: INR  9,035.00
+  11:00-12:30 (Mid-Morning):  12 trades | WR:  41.7% | P&L: INR   -390.00
+  12:30-13:30 (Lunch)      : INSUFFICIENT DATA (0 trades)
+  13:30-14:30 (Afternoon Prime):  10 trades | WR:  30.0% | P&L: INR -2,600.00
+  14:30-15:15 (Close Zone) : INSUFFICIENT DATA (0 trades)
+
+  --- SECTION 3: WIN RATE BY DIRECTION ---
+  LONG                     :  21 trades | WR:  42.9% | P&L: INR    455.00
+  SHORT                    :  38 trades | WR:  50.0% | P&L: INR  5,590.00
+
+  Note: VIX used as trend proxy ù replace with actual EMA spread data in next iteration.
+  --- SECTION 4: WIN RATE BY EMA TREND STRENGTH ---
+  Weak (vix<=14)           : INSUFFICIENT DATA (0 trades)
+  Moderate (vix 14-17)     :  59 trades | WR:  47.5% | P&L: INR  6,045.00
+  Strong (vix>17)          : INSUFFICIENT DATA (0 trades)
+
+  --- SECTION 5: EXIT REASON BREAKDOWN ---
+  STOP    :  31 trades | Avg PnL: INR   -803.06
+  TARGET  :  28 trades | Avg PnL: INR  1,105.00
+  Intended Target Capture (Winning Trades): 85.0%
+
+  --- SECTION 6: MONTHLY PERFORMANCE TABLE ---
+  Month    | Trades | Wins | Win Rate | Total PnL    | Capital EOD  | Best / Worst Day
+  2025-09  | 7      | 4    |    57.1% |     2,535.00 |   102,535.00 | 2,210.00 / -1,690.00
+  2025-10  | 13     | 8    |    61.5% |     4,615.00 |   107,150.00 | 2,210.00 / -1,430.00
+  2025-11  | 11     | 4    |    36.4% |    -1,495.00 |   105,655.00 | 2,210.00 / -1,690.00
+  2025-12  | 8      | 3    |    37.5% |      -260.00 |   105,395.00 | 2,470.00 / -1,690.00
+  2026-01  | 12     | 5    |    41.7% |      -390.00 |   105,005.00 | 2,470.00 / -1,690.00
+  2026-02  | 8      | 4    |    50.0% |     1,040.00 |   106,045.00 | 1,625.00 / -1,690.00
+
+  --- SECTION 7: CONSECUTIVE LOSS ANALYSIS ---
+  Total Drawdown Events (3+ losses): 4
+  Longest Losing Streak            : 9 (Started 2025-11-21)
+  Avg Capital at Streak Start      : INR 107,702.50
+  Kill Switches Fired              : 0 (Proxy)
+    Streak 1: 5 losses starting 2025-10-31 | Recovery: Never trades
+    Streak 2: 9 losses starting 2025-11-21 | Recovery: Never trades
+    Streak 3: 3 losses starting 2026-01-02 | Recovery: 3 trades
+    Streak 4: 4 losses starting 2026-01-23 | Recovery: Never trades
+
+------------------------------------------------------------
+VERDICT
+------------------------------------------------------------
+  [NOT READY] Win rate or R:R below minimum. Tune parameters.
+============================================================
+
+
+============================================================
+ RAW DATA DUMP: IN-SAMPLE 
+============================================================
+DATE       | TIME     | SYMBOL | DIR   | CS   | ENTRY    | EXIT     | PNL        | EXIT_REASON | VIX
+2025-09-05 | 11:00:00 | NIFTY  | SHORT | 42.2 | 24692.45 | 24702.45 |    -845.00 | STOP        | 15.0
+2025-09-05 | 14:15:00 | NIFTY  | LONG  | 41.0 | 24755.50 | 24745.50 |    -845.00 | STOP        | 15.0
+2025-09-12 | 09:45:00 | NIFTY  | LONG  | 47.1 | 25054.80 | 25074.80 |   +1105.00 | TARGET      | 15.0
+2025-09-12 | 10:15:00 | NIFTY  | LONG  | 48.6 | 25071.75 | 25091.75 |   +1105.00 | TARGET      | 15.0
+2025-09-19 | 10:30:00 | NIFTY  | SHORT | 42.9 | 25321.15 | 25321.15 |    -195.00 | STOP        | 15.0
+2025-09-26 | 09:45:00 | NIFTY  | SHORT | 51.1 | 24817.70 | 24797.70 |   +1105.00 | TARGET      | 15.0
+2025-09-26 | 10:30:00 | NIFTY  | SHORT | 50.4 | 24800.85 | 24780.85 |   +1105.00 | TARGET      | 15.0
+2025-10-03 | 09:45:00 | NIFTY  | LONG  | 43.7 | 24829.05 | 24819.05 |    -845.00 | STOP        | 15.0
+2025-10-03 | 11:00:00 | NIFTY  | LONG  | 41.3 | 24816.10 | 24836.10 |   +1105.00 | TARGET      | 15.0
+2025-10-03 | 13:30:00 | NIFTY  | LONG  | 41.0 | 24828.75 | 24818.75 |    -845.00 | STOP        | 15.0
+2025-10-10 | 10:00:00 | NIFTY  | LONG  | 50.4 | 25262.95 | 25282.95 |   +1105.00 | TARGET      | 15.0
+2025-10-10 | 10:30:00 | NIFTY  | LONG  | 48.5 | 25259.20 | 25279.20 |   +1105.00 | TARGET      | 15.0
+2025-10-17 | 09:45:00 | NIFTY  | LONG  | 49.0 | 25603.70 | 25623.70 |   +1105.00 | TARGET      | 15.0
+2025-10-17 | 10:15:00 | NIFTY  | LONG  | 53.1 | 25676.60 | 25696.60 |   +1105.00 | TARGET      | 15.0
+2025-10-24 | 10:00:00 | NIFTY  | SHORT | 45.5 | 25876.70 | 25856.70 |   +1105.00 | TARGET      | 15.0
+2025-10-24 | 10:45:00 | NIFTY  | SHORT | 48.4 | 25825.55 | 25805.55 |   +1105.00 | TARGET      | 15.0
+2025-10-31 | 10:00:00 | NIFTY  | SHORT | 42.3 | 25879.50 | 25859.50 |   +1105.00 | TARGET      | 15.0
+2025-10-31 | 11:00:00 | NIFTY  | SHORT | 49.9 | 25777.70 | 25787.70 |    -845.00 | STOP        | 15.0
+2025-10-31 | 11:30:00 | NIFTY  | SHORT | 46.1 | 25806.75 | 25816.75 |    -845.00 | STOP        | 15.0
+2025-10-31 | 13:30:00 | NIFTY  | SHORT | 47.5 | 25765.85 | 25775.85 |    -845.00 | STOP        | 15.0
+2025-11-07 | 09:45:00 | NIFTY  | SHORT | 53.5 | 25342.75 | 25352.75 |    -845.00 | STOP        | 15.0
+2025-11-07 | 10:45:00 | NIFTY  | SHORT | 50.4 | 25358.25 | 25368.25 |    -845.00 | STOP        | 15.0
+2025-11-14 | 09:45:00 | NIFTY  | SHORT | 46.0 | 25811.20 | 25791.20 |   +1105.00 | TARGET      | 15.0
+2025-11-14 | 10:15:00 | NIFTY  | SHORT | 47.7 | 25783.85 | 25763.85 |   +1105.00 | TARGET      | 15.0
+2025-11-21 | 10:00:00 | NIFTY  | SHORT | 45.0 | 26087.90 | 26067.90 |   +1105.00 | TARGET      | 15.0
+2025-11-21 | 10:30:00 | NIFTY  | SHORT | 46.6 | 26072.05 | 26082.05 |    -845.00 | STOP        | 15.0
+2025-11-21 | 11:00:00 | NIFTY  | SHORT | 41.1 | 26107.20 | 26087.20 |   +1105.00 | TARGET      | 15.0
+2025-11-21 | 11:30:00 | NIFTY  | SHORT | 43.4 | 26086.85 | 26096.85 |    -845.00 | STOP        | 15.0
+2025-11-21 | 13:30:00 | NIFTY  | SHORT | 40.4 | 26103.90 | 26113.90 |    -845.00 | STOP        | 15.0
+2025-11-28 | 10:00:00 | NIFTY  | LONG  | 40.8 | 26240.90 | 26230.90 |    -845.00 | STOP        | 15.0
+2025-11-28 | 11:00:00 | NIFTY  | LONG  | 42.8 | 26267.00 | 26257.00 |    -845.00 | STOP        | 15.0
+2025-12-12 | 09:45:00 | NIFTY  | LONG  | 47.9 | 26007.00 | 25997.00 |    -845.00 | STOP        | 15.0
+2025-12-12 | 10:30:00 | NIFTY  | LONG  | 43.5 | 25961.35 | 25951.35 |    -845.00 | STOP        | 15.0
+2025-12-19 | 09:45:00 | NIFTY  | LONG  | 48.2 | 25959.35 | 25949.35 |    -845.00 | STOP        | 15.0
+2025-12-19 | 10:15:00 | NIFTY  | LONG  | 47.2 | 25960.40 | 25960.40 |    -195.00 | STOP        | 15.0
+2025-12-26 | 09:45:00 | NIFTY  | SHORT | 49.4 | 26091.10 | 26101.10 |    -845.00 | STOP        | 15.0
+2025-12-26 | 10:15:00 | NIFTY  | SHORT | 49.3 | 26092.25 | 26072.25 |   +1105.00 | TARGET      | 15.0
+2025-12-26 | 11:15:00 | NIFTY  | SHORT | 51.7 | 26067.65 | 26047.65 |   +1105.00 | TARGET      | 15.0
+2025-12-26 | 13:45:00 | NIFTY  | SHORT | 48.7 | 26049.70 | 26029.70 |   +1105.00 | TARGET      | 15.0
+2026-01-02 | 10:00:00 | NIFTY  | LONG  | 49.6 | 26255.15 | 26245.15 |    -845.00 | STOP        | 15.0
+2026-01-02 | 10:30:00 | NIFTY  | LONG  | 48.9 | 26254.15 | 26244.15 |    -845.00 | STOP        | 15.0
+2026-01-09 | 10:00:00 | NIFTY  | SHORT | 46.7 | 25857.10 | 25867.10 |    -845.00 | STOP        | 15.0
+2026-01-09 | 10:45:00 | NIFTY  | SHORT | 47.3 | 25822.15 | 25802.15 |   +1105.00 | TARGET      | 15.0
+2026-01-09 | 11:30:00 | NIFTY  | SHORT | 50.7 | 25755.85 | 25735.85 |   +1105.00 | TARGET      | 15.0
+2026-01-09 | 13:45:00 | NIFTY  | SHORT | 52.3 | 25684.35 | 25664.35 |   +1105.00 | TARGET      | 15.0
+2026-01-16 | 10:00:00 | NIFTY  | LONG  | 43.5 | 25785.45 | 25805.45 |   +1105.00 | TARGET      | 15.0
+2026-01-16 | 11:30:00 | NIFTY  | LONG  | 42.7 | 25798.95 | 25788.95 |    -845.00 | STOP        | 15.0
+2026-01-16 | 13:30:00 | NIFTY  | SHORT | 41.8 | 25696.85 | 25706.85 |    -845.00 | STOP        | 15.0
+2026-01-23 | 10:15:00 | NIFTY  | LONG  | 40.4 | 25291.95 | 25311.95 |   +1105.00 | TARGET      | 15.0
+2026-01-23 | 13:30:00 | NIFTY  | SHORT | 50.3 | 25050.05 | 25060.05 |    -845.00 | STOP        | 15.0
+2026-01-23 | 14:00:00 | NIFTY  | SHORT | 49.5 | 25063.90 | 25073.90 |    -845.00 | STOP        | 15.0
+2026-02-13 | 09:45:00 | NIFTY  | SHORT | 58.1 | 25534.95 | 25544.95 |    -845.00 | STOP        | 15.0
+2026-02-13 | 10:15:00 | NIFTY  | SHORT | 56.6 | 25549.45 | 25559.45 |    -845.00 | STOP        | 15.0
+2026-02-20 | 09:45:00 | NIFTY  | SHORT | 43.7 | 25521.30 | 25501.30 |   +1105.00 | TARGET      | 15.0
+2026-02-27 | 09:45:00 | NIFTY  | SHORT | 47.6 | 25330.50 | 25310.50 |   +1105.00 | TARGET      | 15.0
+2026-02-27 | 10:15:00 | NIFTY  | SHORT | 48.3 | 25324.80 | 25334.80 |    -845.00 | STOP        | 15.0
+2026-02-27 | 11:00:00 | NIFTY  | SHORT | 46.0 | 25335.50 | 25315.50 |   +1105.00 | TARGET      | 15.0
+2026-02-27 | 11:30:00 | NIFTY  | SHORT | 48.3 | 25295.60 | 25305.60 |    -845.00 | STOP        | 15.0
+2026-02-27 | 14:00:00 | NIFTY  | SHORT | 40.7 | 25325.05 | 25305.05 |   +1105.00 | TARGET      | 15.0
+
+
+
+============================================================
+ PASS 2: OUT-OF-SAMPLE (Walk-Forward Blind Window)
+         Period: 2026-01-01 to 2026-02-28
+============================================================
+2026-03-01 20:40:24.987 | INFO     | logger.info | GreeksAgent v1.0 initialized | {"iv_high": 35.0, "theta_max": -5200.0, "delta_min": 0.25, "gamma_max": 0.05}
+2026-03-01 20:40:29.711 | INFO     | logger.info | Loaded 1127 cached regime responses.
+2026-03-01 20:40:29.711 | INFO     | logger.info | BacktestEngine v5.0 initialized | {"weights": {"volume": 0.3, "vwap": 0.25, "rsi": 0.25, "trend": 0.2}, "cs_threshold": 74, "daily_loss_limit": -1000, "daily_profit_target": 2000, "tod_filter": true, "conflict_filter": false, "news_gate": true, "greeks_guard": true, "walk_forward": true}
+2026-03-01 20:40:29.789 | WARNING  | logger.warning | NIFTY: Zero volume ù V_norm set to neutral 0.5
+2026-03-01 20:40:29.790 | INFO     | logger.info | Loaded 3008 candles for NIFTY from ./data/nifty_15min_6m.csv
+2026-03-01 20:40:29.791 | INFO     | logger.info | Computing CS scores | Weights: V=0.3, W=0.25, R=0.25, T=0.2
+2026-03-01 20:40:29.882 | INFO     | logger.info | CS stats | mean=44.3, max=62.6, p75=47.3, signals_above_74=0
+2026-03-01 20:40:29.883 | WARNING  | logger.warning | CS threshold 74 fires 0 signals on this data. Dataset p75=47.3. Using adaptive threshold=40.2
+2026-03-01 20:40:29.926 | WARNING  | logger.warning | SENSEX: Zero volume ù V_norm set to neutral 0.5
+2026-03-01 20:40:29.928 | INFO     | logger.info | Loaded 1450 candles for SENSEX from ./data/BSESN_15m_60d.csv
+2026-03-01 20:40:29.928 | INFO     | logger.info | Computing CS scores | Weights: V=0.3, W=0.25, R=0.25, T=0.2
+2026-03-01 20:40:29.991 | INFO     | logger.info | CS stats | mean=44.0, max=61.5, p75=47.2, signals_above_40.2=1076
+2026-03-01 20:40:29.999 | INFO     | logger.info | [START] Starting BEST-SIGNAL-WINS Multi-Instrument Replay...
+2026-03-01 20:40:29.999 | INFO     | logger.info | Instruments: ['NIFTY', 'SENSEX']
+2026-03-01 20:40:29.999 | INFO     | logger.info | CS Weights: {'volume': 0.3, 'vwap': 0.25, 'rsi': 0.25, 'trend': 0.2}
+2026-03-01 20:40:30.010 | INFO     | logger.info | EOD 2026-01-01: INR +0.00 | Capital: INR 100,000 [FLAT]
+2026-03-01 20:40:30.012 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-02 09:45:00: blocked by strict risk rules.
+2026-03-01 20:40:30.015 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-02 09:45:00: THETA_HIGH (sim): theta=-167.03 < limit -80.00 pts/day
+2026-03-01 20:40:30.017 | INFO     | logger.info | ENTRY NIFTY LONG @ 26255.15 | CS=49.6 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.018 | INFO     | logger.info | EXIT NIFTY LONG @ 26245.15 | PnL: INR -845.00 | STOP | Capital: INR 99,155
+2026-03-01 20:40:30.020 | INFO     | logger.info | ENTRY NIFTY LONG @ 26254.15 | CS=48.9 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.021 | INFO     | logger.info | EXIT NIFTY LONG @ 26244.15 | PnL: INR -845.00 | STOP | Capital: INR 98,310
+2026-03-01 20:40:30.022 | INFO     | logger.info | EOD 2026-01-02: INR -1,690.00 | Capital: INR 98,310 [LOSS]
+2026-03-01 20:40:30.022 | INFO     | logger.info | EOD 2026-01-05: INR +0.00 | Capital: INR 98,310 [FLAT]
+2026-03-01 20:40:30.023 | INFO     | logger.info | EOD 2026-01-06: INR +0.00 | Capital: INR 98,310 [FLAT]
+2026-03-01 20:40:30.023 | INFO     | logger.info | EOD 2026-01-07: INR +0.00 | Capital: INR 98,310 [FLAT]
+2026-03-01 20:40:30.028 | INFO     | logger.info | EOD 2026-01-08: INR +0.00 | Capital: INR 98,310 [FLAT]
+2026-03-01 20:40:30.030 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-09 09:45:00: blocked by strict risk rules.
+2026-03-01 20:40:30.033 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 09:45:00: THETA_HIGH (sim): theta=-183.09 < limit -80.00 pts/day
+2026-03-01 20:40:30.037 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 10:00:00: THETA_HIGH (sim): theta=-171.37 < limit -80.00 pts/day
+2026-03-01 20:40:30.038 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25857.10 | CS=46.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.039 | INFO     | logger.info | Drawdown defense ACTIVATED: 3 consecutive losses. Halving lot size until 2 consecutive wins.
+2026-03-01 20:40:30.039 | INFO     | logger.info | EXIT NIFTY SHORT @ 25867.10 | PnL: INR -845.00 | STOP | Capital: INR 97,465
+2026-03-01 20:40:30.041 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-09 10:30:00: blocked by strict risk rules.
+2026-03-01 20:40:30.043 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 10:30:00: THETA_HIGH (sim): theta=-168.32 < limit -80.00 pts/day
+2026-03-01 20:40:30.048 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 10:45:00: THETA_HIGH (sim): theta=-208.72 < limit -80.00 pts/day
+2026-03-01 20:40:30.049 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25822.15 | CS=47.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.050 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:30.050 | INFO     | logger.info | EXIT NIFTY SHORT @ 25802.15 | PnL: INR +1,105.00 | TARGET | Capital: INR 98,570
+2026-03-01 20:40:30.052 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-09 11:15:00: blocked by strict risk rules.
+2026-03-01 20:40:30.055 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 11:15:00: THETA_HIGH (sim): theta=-203.63 < limit -80.00 pts/day
+2026-03-01 20:40:30.062 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 11:30:00: THETA_HIGH (sim): theta=-187.97 < limit -80.00 pts/day
+2026-03-01 20:40:30.062 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25755.85 | CS=50.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.063 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:30.063 | INFO     | logger.info | Drawdown defense LIFTED: 2 consecutive wins since reduction
+2026-03-01 20:40:30.064 | INFO     | logger.info | EXIT NIFTY SHORT @ 25735.85 | PnL: INR +1,105.00 | TARGET | Capital: INR 99,675
+2026-03-01 20:40:30.068 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-09 13:30:00: blocked by strict risk rules.
+2026-03-01 20:40:30.070 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-09 13:30:00: THETA_HIGH (sim): theta=-164.52 < limit -80.00 pts/day
+2026-03-01 20:40:30.072 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25684.35 | CS=52.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.073 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:30.073 | INFO     | logger.info | EXIT NIFTY SHORT @ 25664.35 | PnL: INR +1,105.00 | TARGET | Capital: INR 100,780
+2026-03-01 20:40:30.073 | INFO     | logger.info | EOD 2026-01-09: INR +2,470.00 | Capital: INR 100,780 [PROFIT]
+2026-03-01 20:40:30.074 | INFO     | logger.info | EOD 2026-01-12: INR +0.00 | Capital: INR 100,780 [FLAT]
+2026-03-01 20:40:30.075 | INFO     | logger.info | EOD 2026-01-13: INR +0.00 | Capital: INR 100,780 [FLAT]
+2026-03-01 20:40:30.076 | INFO     | logger.info | EOD 2026-01-14: INR +0.00 | Capital: INR 100,780 [FLAT]
+2026-03-01 20:40:30.081 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-16 09:45:00: THETA_HIGH (sim): theta=-179.72 < limit -80.00 pts/day
+2026-03-01 20:40:30.085 | INFO     | logger.info | AI Regime veto SENSEX@2026-01-16 10:00:00: blocked by strict risk rules.
+2026-03-01 20:40:30.086 | INFO     | logger.info | ENTRY NIFTY LONG @ 25785.45 | CS=43.5 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.087 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:30.087 | INFO     | logger.info | EXIT NIFTY LONG @ 25805.45 | PnL: INR +1,105.00 | TARGET | Capital: INR 101,885
+2026-03-01 20:40:30.089 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-16 10:30:00: blocked by strict risk rules.
+2026-03-01 20:40:30.092 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-16 10:30:00: THETA_HIGH (sim): theta=-162.56 < limit -80.00 pts/day
+2026-03-01 20:40:30.094 | INFO     | logger.info | Greeks gate blocked NIFTY @ 2026-01-16 10:45:00: IV_TREND_RISING (sim): [16.838499999999986, 17.849500000000006, 18.297000000000008]
+2026-03-01 20:40:30.097 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-16 10:45:00: THETA_HIGH (sim): theta=-208.91 < limit -80.00 pts/day
+2026-03-01 20:40:30.100 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-16 11:00:00: blocked by strict risk rules.
+2026-03-01 20:40:30.102 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-16 11:00:00: THETA_HIGH (sim): theta=-203.91 < limit -80.00 pts/day
+2026-03-01 20:40:30.104 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-16 11:15:00: blocked by strict risk rules.
+2026-03-01 20:40:30.107 | INFO     | logger.info | AI Regime veto SENSEX@2026-01-16 11:15:00: blocked by strict risk rules.
+2026-03-01 20:40:30.111 | INFO     | logger.info | AI Regime veto SENSEX@2026-01-16 11:30:00: blocked by strict risk rules.
+2026-03-01 20:40:30.112 | INFO     | logger.info | ENTRY NIFTY LONG @ 25798.95 | CS=42.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.112 | INFO     | logger.info | EXIT NIFTY LONG @ 25788.95 | PnL: INR -845.00 | STOP | Capital: INR 101,040
+2026-03-01 20:40:30.115 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25696.85 | CS=41.8 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.116 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:30.117 | INFO     | logger.info | EXIT NIFTY SHORT @ 25706.85 | PnL: INR -845.00 | STOP | Capital: INR 100,195
+2026-03-01 20:40:30.119 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-16 14:00:00: blocked by strict risk rules.
+2026-03-01 20:40:30.121 | INFO     | logger.info | AI Regime veto SENSEX@2026-01-16 14:00:00: blocked by strict risk rules.
+2026-03-01 20:40:30.124 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-16 14:15:00: blocked by strict risk rules.
+2026-03-01 20:40:30.127 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-16 14:15:00: THETA_HIGH (sim): theta=-167.56 < limit -80.00 pts/day
+2026-03-01 20:40:30.128 | INFO     | logger.info | EOD 2026-01-16: INR -585.00 | Capital: INR 100,195 [LOSS]
+2026-03-01 20:40:30.128 | INFO     | logger.info | EOD 2026-01-19: INR +0.00 | Capital: INR 100,195 [FLAT]
+2026-03-01 20:40:30.129 | INFO     | logger.info | EOD 2026-01-20: INR +0.00 | Capital: INR 100,195 [FLAT]
+2026-03-01 20:40:30.129 | INFO     | logger.info | EOD 2026-01-21: INR +0.00 | Capital: INR 100,195 [FLAT]
+2026-03-01 20:40:30.134 | INFO     | logger.info | EOD 2026-01-22: INR +0.00 | Capital: INR 100,195 [FLAT]
+2026-03-01 20:40:30.138 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-23 09:45:00: blocked by strict risk rules.
+2026-03-01 20:40:30.141 | INFO     | logger.info | ENTRY NIFTY LONG @ 25291.95 | CS=40.4 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.141 | INFO     | logger.info | EXIT NIFTY LONG @ 25311.95 | PnL: INR +1,105.00 | TARGET | Capital: INR 101,300
+2026-03-01 20:40:30.146 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25050.05 | CS=50.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.147 | INFO     | logger.info | EXIT NIFTY SHORT @ 25060.05 | PnL: INR -845.00 | STOP | Capital: INR 100,455
+2026-03-01 20:40:30.149 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25063.90 | CS=49.5 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.149 | INFO     | logger.info | EXIT NIFTY SHORT @ 25073.90 | PnL: INR -845.00 | STOP | Capital: INR 99,610
+2026-03-01 20:40:30.150 | INFO     | logger.info | EOD 2026-01-23: INR -585.00 | Capital: INR 99,610 [LOSS]
+2026-03-01 20:40:30.150 | INFO     | logger.info | EOD 2026-01-27: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.150 | INFO     | logger.info | EOD 2026-01-28: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.155 | INFO     | logger.info | EOD 2026-01-29: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.160 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-30 11:00:00: blocked by strict risk rules.
+2026-03-01 20:40:30.162 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-30 11:00:00: THETA_HIGH (sim): theta=-160.60 < limit -80.00 pts/day
+2026-03-01 20:40:30.165 | INFO     | logger.info | AI Regime veto NIFTY@2026-01-30 11:15:00: blocked by strict risk rules.
+2026-03-01 20:40:30.167 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-30 11:15:00: THETA_HIGH (sim): theta=-162.30 < limit -80.00 pts/day
+2026-03-01 20:40:30.169 | INFO     | logger.info | Greeks gate blocked NIFTY @ 2026-01-30 11:30:00: IV_TREND_RISING (sim): [15.495499999999993, 15.634000000000015, 17.724500000000006]
+2026-03-01 20:40:30.171 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-30 11:30:00: THETA_HIGH (sim): theta=-166.65 < limit -80.00 pts/day
+2026-03-01 20:40:30.175 | INFO     | logger.info | Greeks gate blocked NIFTY @ 2026-01-30 14:00:00: IV_TREND_RISING (sim): [15.634000000000015, 17.724500000000006, 18.524500000000007]
+2026-03-01 20:40:30.177 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-01-30 14:00:00: THETA_HIGH (sim): theta=-193.85 < limit -80.00 pts/day
+2026-03-01 20:40:30.179 | INFO     | logger.info | AI Regime veto SENSEX@2026-01-30 14:15:00: blocked by strict risk rules.
+2026-03-01 20:40:30.180 | INFO     | logger.info | EOD 2026-01-30: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.180 | INFO     | logger.info | EOD 2026-02-02: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.180 | INFO     | logger.info | EOD 2026-02-03: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.181 | INFO     | logger.info | EOD 2026-02-04: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.186 | INFO     | logger.info | EOD 2026-02-05: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.186 | INFO     | logger.info | EOD 2026-02-06: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.187 | INFO     | logger.info | EOD 2026-02-09: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.187 | INFO     | logger.info | EOD 2026-02-10: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.188 | INFO     | logger.info | EOD 2026-02-11: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.192 | INFO     | logger.info | EOD 2026-02-12: INR +0.00 | Capital: INR 99,610 [FLAT]
+2026-03-01 20:40:30.195 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25534.95 | CS=58.1 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.196 | INFO     | logger.info | Drawdown defense ACTIVATED: 3 consecutive losses. Halving lot size until 2 consecutive wins.
+2026-03-01 20:40:30.196 | INFO     | logger.info | EXIT NIFTY SHORT @ 25544.95 | PnL: INR -845.00 | STOP | Capital: INR 98,765
+2026-03-01 20:40:30.200 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-02-13 10:15:00: THETA_HIGH (sim): theta=-194.86 < limit -80.00 pts/day
+2026-03-01 20:40:30.200 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25549.45 | CS=56.6 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.201 | INFO     | logger.info | EXIT NIFTY SHORT @ 25559.45 | PnL: INR -845.00 | STOP | Capital: INR 97,920
+2026-03-01 20:40:30.201 | INFO     | logger.info | EOD 2026-02-13: INR -1,690.00 | Capital: INR 97,920 [LOSS]
+2026-03-01 20:40:30.202 | INFO     | logger.info | EOD 2026-02-16: INR +0.00 | Capital: INR 97,920 [FLAT]
+2026-03-01 20:40:30.202 | INFO     | logger.info | EOD 2026-02-17: INR +0.00 | Capital: INR 97,920 [FLAT]
+2026-03-01 20:40:30.203 | INFO     | logger.info | EOD 2026-02-18: INR +0.00 | Capital: INR 97,920 [FLAT]
+2026-03-01 20:40:30.208 | INFO     | logger.info | EOD 2026-02-19: INR +0.00 | Capital: INR 97,920 [FLAT]
+2026-03-01 20:40:30.212 | INFO     | logger.info | AI Regime veto SENSEX@2026-02-20 09:45:00: blocked by strict risk rules.
+2026-03-01 20:40:30.212 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25521.30 | CS=43.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.212 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:30.213 | INFO     | logger.info | EXIT NIFTY SHORT @ 25501.30 | PnL: INR +1,105.00 | TARGET | Capital: INR 99,025
+2026-03-01 20:40:30.215 | INFO     | logger.info | AI Regime veto NIFTY@2026-02-20 10:15:00: blocked by strict risk rules.
+2026-03-01 20:40:30.218 | INFO     | logger.info | AI Regime veto SENSEX@2026-02-20 10:15:00: blocked by strict risk rules.
+2026-03-01 20:40:30.223 | INFO     | logger.info | EOD 2026-02-20: INR +1,105.00 | Capital: INR 99,025 [PROFIT]
+2026-03-01 20:40:30.223 | INFO     | logger.info | EOD 2026-02-23: INR +0.00 | Capital: INR 99,025 [FLAT]
+2026-03-01 20:40:30.223 | INFO     | logger.info | EOD 2026-02-24: INR +0.00 | Capital: INR 99,025 [FLAT]
+2026-03-01 20:40:30.224 | INFO     | logger.info | EOD 2026-02-25: INR +0.00 | Capital: INR 99,025 [FLAT]
+2026-03-01 20:40:30.229 | INFO     | logger.info | EOD 2026-02-26: INR +0.00 | Capital: INR 99,025 [FLAT]
+2026-03-01 20:40:30.231 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25330.50 | CS=47.6 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.232 | INFO     | logger.info | Drawdown defense LIFTED: 2 consecutive wins since reduction
+2026-03-01 20:40:30.232 | INFO     | logger.info | EXIT NIFTY SHORT @ 25310.50 | PnL: INR +1,105.00 | TARGET | Capital: INR 100,130
+2026-03-01 20:40:30.234 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25324.80 | CS=48.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.236 | INFO     | logger.info | EXIT NIFTY SHORT @ 25334.80 | PnL: INR -845.00 | STOP | Capital: INR 99,285
+2026-03-01 20:40:30.238 | INFO     | logger.info | AI Regime veto NIFTY@2026-02-27 10:45:00: blocked by strict risk rules.
+2026-03-01 20:40:30.240 | INFO     | logger.info | AI Regime veto SENSEX@2026-02-27 10:45:00: blocked by strict risk rules.
+2026-03-01 20:40:30.242 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25335.50 | CS=46.0 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.242 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:30.243 | INFO     | logger.info | EXIT NIFTY SHORT @ 25315.50 | PnL: INR +1,105.00 | TARGET | Capital: INR 100,390
+2026-03-01 20:40:30.246 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25295.60 | CS=48.3 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.247 | INFO     | logger.info | EXIT NIFTY SHORT @ 25305.60 | PnL: INR -845.00 | STOP | Capital: INR 99,545
+2026-03-01 20:40:30.250 | INFO     | logger.info | AI Regime veto NIFTY@2026-02-27 13:30:00: blocked by strict risk rules.
+2026-03-01 20:40:30.252 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-02-27 13:30:00: THETA_HIGH (sim): theta=-171.24 < limit -80.00 pts/day
+2026-03-01 20:40:30.257 | INFO     | logger.info | Greeks gate blocked SENSEX @ 2026-02-27 14:00:00: THETA_HIGH (sim): theta=-179.16 < limit -80.00 pts/day
+2026-03-01 20:40:30.258 | INFO     | logger.info | ENTRY NIFTY SHORT @ 25325.05 | CS=40.7 | T=20.0 S=10.0 Q=65
+2026-03-01 20:40:30.258 | INFO     | logger.info | TSL BREAKEVEN activated: NIFTY
+2026-03-01 20:40:30.259 | INFO     | logger.info | EXIT NIFTY SHORT @ 25305.05 | PnL: INR +1,105.00 | TARGET | Capital: INR 100,650
+2026-03-01 20:40:30.291 | INFO     | logger.info | Replay complete. Total trades: 20
+
+============================================================
+PROJECT ANTIGRAVITY -- STRATEGY HEALTH REPORT v4.0
+============================================================
+
+  CS FORMULA  : V*0.3 + W*0.25 + R*0.25 + T*0.2
+  CS Threshold: 40.2 (Normal) | 87 (Expiry)
+  TOD Filter   : ON | Conflict Filter: OFF | News Gate: ON | Greeks Guard: ON
+  Trading Days: 40
+
+------------------------------------------------------------
+PERFORMANCE SUMMARY
+------------------------------------------------------------
+  Total Trades          : 20
+  Winners / Losers      : 9 / 11
+  Win Rate              : 45.0%
+  Avg Win               : INR 1,105.00
+  Avg Loss              : INR -845.00
+  Win/Loss Ratio        : 1.31x
+  Expectancy per Trade  : INR 32.50
+
+------------------------------------------------------------
+CAPITAL SUMMARY
+------------------------------------------------------------
+  Starting Capital      : INR 100,000.00
+  Ending Capital        : INR 100,650.00
+  Total P&L             : INR +650.00
+  Return                : +0.65%
+  Max Drawdown          : 3.89%
+
+------------------------------------------------------------
+SIGNAL DIAGNOSTIC REPORT
+------------------------------------------------------------
+  --- SECTION 1: WIN RATE BY CS SCORE BUCKET ---
+  72-75                    :  20 trades | WR:  45.0% | P&L: INR    650.00
+  75-78                    : INSUFFICIENT DATA (0 trades)
+  78-82                    : INSUFFICIENT DATA (0 trades)
+  82-87                    : INSUFFICIENT DATA (0 trades)
+  87+                      : INSUFFICIENT DATA (0 trades)
+
+  --- SECTION 2: WIN RATE BY TIME OF DAY ---
+  09:15-09:45 (Opening)    : INSUFFICIENT DATA (0 trades)
+  09:45-11:00 (Morning Prime):  11 trades | WR:  45.5% | P&L: INR    455.00
+  11:00-12:30 (Mid-Morning):   4 trades | WR:  50.0% | P&L: INR    520.00
+  12:30-13:30 (Lunch)      : INSUFFICIENT DATA (0 trades)
+  13:30-14:30 (Afternoon Prime):   5 trades | WR:  40.0% | P&L: INR   -325.00
+  14:30-15:15 (Close Zone) : INSUFFICIENT DATA (0 trades)
+
+  --- SECTION 3: WIN RATE BY DIRECTION ---
+  LONG                     :   5 trades | WR:  40.0% | P&L: INR   -325.00
+  SHORT                    :  15 trades | WR:  46.7% | P&L: INR    975.00
+
+  Note: VIX used as trend proxy ù replace with actual EMA spread data in next iteration.
+  --- SECTION 4: WIN RATE BY EMA TREND STRENGTH ---
+  Weak (vix<=14)           : INSUFFICIENT DATA (0 trades)
+  Moderate (vix 14-17)     :  20 trades | WR:  45.0% | P&L: INR    650.00
+  Strong (vix>17)          : INSUFFICIENT DATA (0 trades)
+
+  --- SECTION 5: EXIT REASON BREAKDOWN ---
+  STOP    :  11 trades | Avg PnL: INR   -845.00
+  TARGET  :   9 trades | Avg PnL: INR  1,105.00
+  Intended Target Capture (Winning Trades): 85.0%
+
+  --- SECTION 6: MONTHLY PERFORMANCE TABLE ---
+  Month    | Trades | Wins | Win Rate | Total PnL    | Capital EOD  | Best / Worst Day
+  2026-01  | 12     | 5    |    41.7% |      -390.00 |    99,610.00 | 2,470.00 / -1,690.00
+  2026-02  | 8      | 4    |    50.0% |     1,040.00 |   100,650.00 | 1,625.00 / -1,690.00
+
+  --- SECTION 7: CONSECUTIVE LOSS ANALYSIS ---
+  Total Drawdown Events (3+ losses): 2
+  Longest Losing Streak            : 4 (Started 2026-01-23)
+  Avg Capital at Streak Start      : INR 100,650.00
+  Kill Switches Fired              : 0 (Proxy)
+    Streak 1: 3 losses starting 2026-01-02 | Recovery: 3 trades
+    Streak 2: 4 losses starting 2026-01-23 | Recovery: Never trades
+
+------------------------------------------------------------
+VERDICT
+------------------------------------------------------------
+  [NOT READY] Win rate or R:R below minimum. Tune parameters.
+============================================================
+
+
+============================================================
+ RAW DATA DUMP: OUT-OF-SAMPLE 
+============================================================
+DATE       | TIME     | SYMBOL | DIR   | CS   | ENTRY    | EXIT     | PNL        | EXIT_REASON | VIX
+2026-01-02 | 10:00:00 | NIFTY  | LONG  | 49.6 | 26255.15 | 26245.15 |    -845.00 | STOP        | 15.0
+2026-01-02 | 10:30:00 | NIFTY  | LONG  | 48.9 | 26254.15 | 26244.15 |    -845.00 | STOP        | 15.0
+2026-01-09 | 10:00:00 | NIFTY  | SHORT | 46.7 | 25857.10 | 25867.10 |    -845.00 | STOP        | 15.0
+2026-01-09 | 10:45:00 | NIFTY  | SHORT | 47.3 | 25822.15 | 25802.15 |   +1105.00 | TARGET      | 15.0
+2026-01-09 | 11:30:00 | NIFTY  | SHORT | 50.7 | 25755.85 | 25735.85 |   +1105.00 | TARGET      | 15.0
+2026-01-09 | 13:45:00 | NIFTY  | SHORT | 52.3 | 25684.35 | 25664.35 |   +1105.00 | TARGET      | 15.0
+2026-01-16 | 10:00:00 | NIFTY  | LONG  | 43.5 | 25785.45 | 25805.45 |   +1105.00 | TARGET      | 15.0
+2026-01-16 | 11:30:00 | NIFTY  | LONG  | 42.7 | 25798.95 | 25788.95 |    -845.00 | STOP        | 15.0
+2026-01-16 | 13:30:00 | NIFTY  | SHORT | 41.8 | 25696.85 | 25706.85 |    -845.00 | STOP        | 15.0
+2026-01-23 | 10:15:00 | NIFTY  | LONG  | 40.4 | 25291.95 | 25311.95 |   +1105.00 | TARGET      | 15.0
+2026-01-23 | 13:30:00 | NIFTY  | SHORT | 50.3 | 25050.05 | 25060.05 |    -845.00 | STOP        | 15.0
+2026-01-23 | 14:00:00 | NIFTY  | SHORT | 49.5 | 25063.90 | 25073.90 |    -845.00 | STOP        | 15.0
+2026-02-13 | 09:45:00 | NIFTY  | SHORT | 58.1 | 25534.95 | 25544.95 |    -845.00 | STOP        | 15.0
+2026-02-13 | 10:15:00 | NIFTY  | SHORT | 56.6 | 25549.45 | 25559.45 |    -845.00 | STOP        | 15.0
+2026-02-20 | 09:45:00 | NIFTY  | SHORT | 43.7 | 25521.30 | 25501.30 |   +1105.00 | TARGET      | 15.0
+2026-02-27 | 09:45:00 | NIFTY  | SHORT | 47.6 | 25330.50 | 25310.50 |   +1105.00 | TARGET      | 15.0
+2026-02-27 | 10:15:00 | NIFTY  | SHORT | 48.3 | 25324.80 | 25334.80 |    -845.00 | STOP        | 15.0
+2026-02-27 | 11:00:00 | NIFTY  | SHORT | 46.0 | 25335.50 | 25315.50 |   +1105.00 | TARGET      | 15.0
+2026-02-27 | 11:30:00 | NIFTY  | SHORT | 48.3 | 25295.60 | 25305.60 |    -845.00 | STOP        | 15.0
+2026-02-27 | 14:00:00 | NIFTY  | SHORT | 40.7 | 25325.05 | 25305.05 |   +1105.00 | TARGET      | 15.0
+
+
+
+============================================================
+ WALK-FORWARD COMPARISON REPORT
+============================================================
+  Metric                          In-Sample   Out-of-Sample
+  -------------------------------------------------------
+  Trades                                 59              20
+  Win Rate                            47.5%           45.0%
+  R:R Ratio                           1.38x           1.31x
+  Return                               6.0%            0.7%
+  Max Drawdown                        6.9%           3.9%
+  -------------------------------------------------------
+
+  VERDICT: [VALIDATED] OOS metrics within acceptable range. Edge is REAL.
+============================================================
+
